@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+catalog:
+  zod: ^4.3.5
+  vitest: ^4.0.17
