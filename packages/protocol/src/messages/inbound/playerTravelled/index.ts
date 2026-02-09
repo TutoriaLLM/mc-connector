@@ -1,21 +1,23 @@
 import { z } from "zod";
 
-import { BaseHeaderSchema, Vector3Schema } from "../../../../types/common";
+import { BaseHeaderSchema, Vector3Schema } from "@/types/common";
 
 export const PlayerTravelledBodySchema = z.object({
-	player: z.object({
-		position: Vector3Schema,
-	}),
-	isUnderwater: z.boolean(),
+  player: z.object({
+    position: Vector3Schema,
+  }),
+  isUnderwater: z.boolean(),
 });
 
 export const PlayerTravelledHeaderSchema = BaseHeaderSchema.extend({
-	eventName: z.literal("PlayerTravelled"),
+  eventName: z.literal("PlayerTravelled"),
 });
 
 export const PlayerTravelledMessageSchema = z.object({
-	header: PlayerTravelledHeaderSchema,
-	body: PlayerTravelledBodySchema,
+  header: PlayerTravelledHeaderSchema,
+  body: PlayerTravelledBodySchema,
 });
 
-export type PlayerTravelledMessage = z.infer<typeof PlayerTravelledMessageSchema>;
+export type PlayerTravelledMessage = z.infer<
+  typeof PlayerTravelledMessageSchema
+>;

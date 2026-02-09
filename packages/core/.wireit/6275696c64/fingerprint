@@ -1,0 +1,1 @@
+{"fullyTracked":false,"platform":"darwin","arch":"arm64","nodeVersion":"v24.13.0","command":"tsc --project tsconfig.json","extraArgs":[],"clean":true,"files":{},"output":[],"dependencies":{"[\"/Users/soumame/Projects/mc-connector/packages/protocol\",\"build\"]":"28ee15b7ef86b3093aee9244a3bd2731c791a092ca99357e49a065e13fd8d2c5"},"env":{}}

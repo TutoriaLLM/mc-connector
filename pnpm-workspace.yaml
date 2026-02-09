@@ -4,3 +4,5 @@ packages:
 catalog:
   zod: ^4.3.5
   vitest: ^4.0.17
+  typescript: ^5.9.3
+  "@types/node": ^20.11.17

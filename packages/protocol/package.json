@@ -2,9 +2,10 @@
   "name": "protocol",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
-    "test": "vitest run --config ../../vitest.config.mts"
+    "test": "vitest run --config ../../vitest.config.ts",
+    "build": "tsc --project tsconfig.json"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "typescript": "catalog:"
   }
 }

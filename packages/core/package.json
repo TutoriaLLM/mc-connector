@@ -1,0 +1,32 @@
+{
+  "name": "core",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "vitest run --config ../../vitest.config.ts",
+    "build": "wireit"
+  },
+  "wireit": {
+    "build": {
+      "command": "tsc --project tsconfig.json",
+      "dependencies": [
+        "../../packages/protocol:build"
+      ],
+      "outputs": [
+        "dist"
+      ]
+    }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.8.1",
+  "dependencies": {
+    "protocol": "workspace:"
+  },
+  "devDependencies": {
+    "vitest": "catalog:",
+    "typescript": "catalog:"
+  }
+}
