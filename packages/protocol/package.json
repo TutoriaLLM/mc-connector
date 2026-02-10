@@ -3,16 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
+  "type": "module",
   "scripts": {
     "test": "vitest run --config ../../vitest.config.ts",
-    "build": "tsc --project tsconfig.json"
+    "build": "tsc --project tsconfig.json && tsc-alias --project tsconfig.json"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "packageManager": "pnpm@10.8.1",
   "dependencies": {
-    "zod": "catalog:"
+    "zod": "catalog:",
+    "tsc-alias": "catalog:",
+    "@asteasolutions/zod-to-openapi": "catalog:"
   },
   "devDependencies": {
     "vitest": "catalog:",

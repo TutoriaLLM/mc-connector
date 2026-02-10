@@ -1,32 +1,105 @@
 import { serve } from "@hono/node-server";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { Scalar } from "@scalar/hono-api-reference";
-import { type Server as HttpServer, createServer } from "node:http";
+import { createServer } from "node:http";
 import healthRoutes from "@/features/health";
+import subscribeRoutes from "@/features/subscribe";
+import unSubscribeRoutes from "@/features/unSubscribe";
+import type { Context } from "@/context";
 import { AppErrorStatusCode } from "./libs/errors/config";
 import { errorResponse } from "./libs/errors";
+import { createNodeWebSocket } from "@hono/node-ws";
+import {
+  getMcWsState,
+  registerMinecraftWebSocketGateway,
+} from "@/gateways/minecraft/ws";
+import { registerEventWebSocketGateway } from "@/gateways/events/ws";
+import {
+  registerAsyncApiRoute,
+} from "@/gateways/asyncapi";
 
-const app = new OpenAPIHono();
+const app = new OpenAPIHono<Context>();
+
+// WebSocket 状態をコンテキストに注入（全ルートで c.get('mcWs') が使える）
+app.use("*", async (c, next) => {
+  const mcWs = getMcWsState();
+  if (mcWs) {
+    c.set("mcWs", mcWs);
+  }
+  await next();
+});
 
 //apiドキュメントしかないのでデフォルトでapiドキュメントを表示
 app
   .get("/", Scalar({ pageTitle: "mc-connector API Reference", url: "/doc" }))
-  .route("/", healthRoutes);
+  .get("/async-api", (c) => {
+    const asyncApiViewerHtml = `
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mc-connector AsyncAPI</title>
+    <link rel="stylesheet" href="https://unpkg.com/@asyncapi/react-component@latest/styles/default.min.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #0f1115;
+      }
+      #asyncapi {
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="asyncapi"></div>
+    <script src="https://unpkg.com/@asyncapi/react-component@latest/browser/standalone/index.js"></script>
+    <script>
+      AsyncApiStandalone.render(
+        {
+          schema: {
+            url: "/asyncapi",
+            options: { method: "GET", mode: "cors" },
+          },
+          config: {
+            show: { sidebar: true },
+          },
+        },
+        document.getElementById("asyncapi")
+      );
+    </script>
+  </body>
+</html>`;
+    return c.html(asyncApiViewerHtml);
+  })
+  .route("/", healthRoutes)
+  .route("/", subscribeRoutes)
+  .route("/", unSubscribeRoutes);
 
 app.doc("/doc", {
   openapi: "3.0.0",
   info: {
     version: "1.0.0",
     title: "mc-connector API",
+    description:
+      "## AsyncAPI Documentation\n\n" +
+      "currently Scalar does not support AsyncAPI(WebSocket API) documentation, so the documentation is available at [/async-api](/async-api).",
   },
 });
+registerAsyncApiRoute(app);
 
-serve({
+const { injectWebSocket, upgradeWebSocket } = createNodeWebSocket({ app });
+
+const server = serve({
   fetch: app.fetch,
   overrideGlobalObjects: false,
   port: 3000,
   createServer: createServer,
 });
+
+injectWebSocket(server);
+registerMinecraftWebSocketGateway(app, upgradeWebSocket);
+registerEventWebSocketGateway(app, upgradeWebSocket);
 
 /* *
  * Common handling of 404 errors

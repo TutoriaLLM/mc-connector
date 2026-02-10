@@ -2,7 +2,6 @@ import { AppErrorStatusCode, AppErrorType } from "@/libs/errors/config";
 import { getKeys } from "@/libs/errors/object";
 import { zodLiteralUnionType } from "@/libs/errors/zod";
 import { z } from "@hono/zod-openapi";
-import { AnyZodObject } from "zod/v3";
 
 /* *
  * Schema of error responses
@@ -37,7 +36,9 @@ export const createErrorResponseSchema = (type: AppErrorType) => {
 /* *
  * Generate a schema for a validation error response for a given schema.
  */
-export const createValidationErrorResponseSchema = <T extends AnyZodObject>(
+export const createValidationErrorResponseSchema = <
+  T extends z.ZodObject<z.ZodRawShape>,
+>(
   schema: T
 ) => {
   // Retrieve only the topmost key from the schema to return a flattened error

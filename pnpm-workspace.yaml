@@ -6,3 +6,5 @@ catalog:
   vitest: ^4.0.17
   typescript: ^5.9.3
   "@types/node": ^20.11.17
+  tsc-alias: ^1.8.16
+  "@asteasolutions/zod-to-openapi": ^8.4.0

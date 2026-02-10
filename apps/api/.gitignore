@@ -7,6 +7,10 @@
 .idea/workspace.xml
 .idea/usage.statistics.xml
 .idea/shelf
+.wireit/
+
+# dist
+dist/
 
 # deps
 node_modules/
