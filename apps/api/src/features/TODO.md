@@ -2,9 +2,9 @@
 
 - [x] unSubscribe
   - リスナーを解除
-- [ ] subscribe
+- [x] subscribe
   - リスナーを追加
-- [ ] events(websocket)
+- [x] events(websocket)
   - subscribe したイベントが流れてくる。
 - [ ] status
   - [ ] /{state の種類}

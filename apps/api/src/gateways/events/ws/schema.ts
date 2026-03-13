@@ -34,7 +34,12 @@ export const EventWsServerEventMessageSchema = z.object({
 
 export const EventWsServerAckMessageSchema = z.object({
   type: z.literal("ack"),
-  action: z.enum(["subscribe", "unsubscribe", "subscribe_all", "unsubscribe_all"]),
+  action: z.enum([
+    "subscribe",
+    "unsubscribe",
+    "subscribe_all",
+    "unsubscribe_all",
+  ]),
   events: z.array(eventNameSchema).optional(),
 });
 

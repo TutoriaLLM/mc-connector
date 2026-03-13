@@ -34,7 +34,10 @@ export function createAsyncApiDocument(): JsonObject {
     UnsubscribeRequestMessageSchema,
     "UnsubscribeRequestMessage"
   );
-  const inboundMessageSchema = toJsonSchema(InboundMessageSchema, "InboundMessage");
+  const inboundMessageSchema = toJsonSchema(
+    InboundMessageSchema,
+    "InboundMessage"
+  );
   const eventWsClientMessageSchema = toJsonSchema(
     EventWsClientMessageSchema,
     "EventWsClientMessage"
@@ -116,36 +119,43 @@ export function createAsyncApiDocument(): JsonObject {
         action: "send",
         channel: { $ref: "#/channels/mc" },
         messages: [{ $ref: "#/channels/mc/messages/subscribeRequest" }],
+        description: "Send a subscribe request to the Minecraft WebSocket",
       },
       mcSendUnsubscribeRequest: {
         action: "send",
         channel: { $ref: "#/channels/mc" },
         messages: [{ $ref: "#/channels/mc/messages/unsubscribeRequest" }],
+        description: "Send a unsubscribe request to the Minecraft WebSocket",
       },
       mcReceiveInboundEvent: {
         action: "receive",
         channel: { $ref: "#/channels/mc" },
         messages: [{ $ref: "#/channels/mc/messages/inboundEvent" }],
+        description: "Receive an inbound event from the Minecraft WebSocket",
       },
       eventsReceiveControlMessage: {
         action: "receive",
         channel: { $ref: "#/channels/events" },
         messages: [{ $ref: "#/channels/events/messages/clientControl" }],
+        description: "Receive a control message from the client",
       },
       eventsSendEvent: {
         action: "send",
         channel: { $ref: "#/channels/events" },
         messages: [{ $ref: "#/channels/events/messages/serverEvent" }],
+        description: "Send an event to the client",
       },
       eventsSendAck: {
         action: "send",
         channel: { $ref: "#/channels/events" },
         messages: [{ $ref: "#/channels/events/messages/serverAck" }],
+        description: "Send an ack message to the client",
       },
       eventsSendError: {
         action: "send",
         channel: { $ref: "#/channels/events" },
         messages: [{ $ref: "#/channels/events/messages/serverError" }],
+        description: "Send an error message to the client",
       },
     },
     components: {
@@ -164,6 +174,10 @@ export function createAsyncApiDocument(): JsonObject {
 
 export function registerAsyncApiRoute(app: OpenAPIHono<Context>): void {
   app.get("/asyncapi", (c) => {
+    return c.json(createAsyncApiDocument(), 200);
+  });
+
+  app.get("/asyncapi.json", (c) => {
     return c.json(createAsyncApiDocument(), 200);
   });
 }

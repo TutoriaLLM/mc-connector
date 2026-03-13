@@ -14,9 +14,7 @@ import {
   registerMinecraftWebSocketGateway,
 } from "@/gateways/minecraft/ws";
 import { registerEventWebSocketGateway } from "@/gateways/events/ws";
-import {
-  registerAsyncApiRoute,
-} from "@/gateways/asyncapi";
+import { registerAsyncApiRoute } from "@/gateways/asyncapi";
 
 const app = new OpenAPIHono<Context>();
 
@@ -30,48 +28,15 @@ app.use("*", async (c, next) => {
 });
 
 //apiドキュメントしかないのでデフォルトでapiドキュメントを表示
-app
+const route = app
   .get("/", Scalar({ pageTitle: "mc-connector API Reference", url: "/doc" }))
-  .get("/async-api", (c) => {
-    const asyncApiViewerHtml = `
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mc-connector AsyncAPI</title>
-    <link rel="stylesheet" href="https://unpkg.com/@asyncapi/react-component@latest/styles/default.min.css" />
-    <style>
-      body {
-        margin: 0;
-        background: #0f1115;
-      }
-      #asyncapi {
-        min-height: 100vh;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="asyncapi"></div>
-    <script src="https://unpkg.com/@asyncapi/react-component@latest/browser/standalone/index.js"></script>
-    <script>
-      AsyncApiStandalone.render(
-        {
-          schema: {
-            url: "/asyncapi",
-            options: { method: "GET", mode: "cors" },
-          },
-          config: {
-            show: { sidebar: true },
-          },
-        },
-        document.getElementById("asyncapi")
-      );
-    </script>
-  </body>
-</html>`;
-    return c.html(asyncApiViewerHtml);
-  })
+  .get(
+    "/async-api",
+    Scalar({
+      pageTitle: "mc-connector AsyncAPI Reference",
+      url: "/asyncapi.json",
+    }),
+  )
   .route("/", healthRoutes)
   .route("/", subscribeRoutes)
   .route("/", unSubscribeRoutes);
@@ -82,8 +47,8 @@ app.doc("/doc", {
     version: "1.0.0",
     title: "mc-connector API",
     description:
-      "## AsyncAPI Documentation\n\n" +
-      "currently Scalar does not support AsyncAPI(WebSocket API) documentation, so the documentation is available at [/async-api](/async-api).",
+      "## AsyncAPI Documentation(Websocket)\n\n" +
+      "AsyncAPI(WebSocket API) documentation is available at [/async-api](/async-api).",
   },
 });
 registerAsyncApiRoute(app);
@@ -133,7 +98,7 @@ app.onError((err, c) => {
         status: statusCode,
         statusText: error.status || "UNAUTHORIZED",
       },
-      statusCode
+      statusCode,
     );
   }
   return errorResponse(c, {
@@ -144,3 +109,4 @@ app.onError((err, c) => {
 });
 
 export default app;
+export type AppType = typeof route;
