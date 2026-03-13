@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { PROTOCOL_VERSION } from "@/types/common";
-import { OutboundHeaderSchema } from "@/types/common";
+import { OutboundHeaderSchema, PROTOCOL_VERSION } from "../../../types/common";
 
 export const UnsubscribeRequestBodySchema = z.object({
   eventName: z.string(),

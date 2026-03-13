@@ -1,0 +1,35 @@
+{
+  "name": "schema-gen",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "wireit",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "wireit": {
+    "build": {
+      "command": "tsc --project tsconfig.json && tsc-alias --project tsconfig.json",
+      "dependencies": [
+        "../../packages/core:build",
+        "../../packages/protocol:build"
+      ],
+      "outputs": [
+        "dist"
+      ]
+    }
+  },
+  "dependencies": {
+    "core": "workspace:",
+    "protocol": "workspace:",
+    "tsc-alias": "catalog:",
+    "ws": "^8.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "^4.21.0",
+    "typescript": "catalog:"
+  }
+}

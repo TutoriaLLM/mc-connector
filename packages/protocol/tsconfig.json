@@ -11,6 +11,15 @@
       "@/*": ["./src/*"]
     }
   },
+  "tsc-alias": {
+    "resolveFullPaths": true,
+    "resolveFullExtension": ".js"
+  },
   "include": ["src"],
-  "exclude": ["**/node_modules/**", "**/dist/**", "**/__tests__/**"]
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/__tests__/**",
+    "**/*.test.ts"
+  ]
 }

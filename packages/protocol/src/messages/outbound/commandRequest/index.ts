@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { PROTOCOL_VERSION } from "@/types/common";
+import { PROTOCOL_VERSION } from "../../../types/common";
 import { CommandRequestMessageSchema } from "./schemas";
 
 export type CommandRequestMessage = z.infer<typeof CommandRequestMessageSchema>;

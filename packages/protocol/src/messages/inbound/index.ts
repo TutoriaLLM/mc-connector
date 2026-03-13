@@ -1,20 +1,73 @@
-import type { z } from "zod";
-
+import { z } from "zod";
 import { unionFrom } from "../utils";
+
 import {
-	PlayerTravelledMessageSchema,
-	type PlayerTravelledMessage,
+  BlockBrokenMessageSchema,
+  type BlockBrokenMessage,
+} from "./blockBroken";
+import {
+  BlockPlacedMessageSchema,
+  type BlockPlacedMessage,
+} from "./blockPlaced";
+import {
+  ChunkChangedMessageSchema,
+  type ChunkChangedMessage,
+} from "./chunkChanged";
+import {
+  ChunkLoadedMessageSchema,
+  type ChunkLoadedMessage,
+} from "./chunkLoaded";
+import { EndOfDayMessageSchema, type EndOfDayMessage } from "./endOfDay";
+import {
+  ItemInteractedMessageSchema,
+  type ItemInteractedMessage,
+} from "./itemInteracted";
+import { ItemUsedMessageSchema, type ItemUsedMessage } from "./itemUsed";
+import { PlayerJoinMessageSchema, type PlayerJoinMessage } from "./playerJoin";
+import {
+  PlayerTeleportedMessageSchema,
+  type PlayerTeleportedMessage,
+} from "./playerTeleported";
+import {
+  PlayerTransformMessageSchema,
+  type PlayerTransformMessage,
+} from "./playerTransform";
+import {
+  PlayerTravelledMessageSchema,
+  type PlayerTravelledMessage,
 } from "./playerTravelled";
 
-export {
-	PlayerTravelledBodySchema,
-	PlayerTravelledHeaderSchema,
-	PlayerTravelledMessageSchema,
-} from "./playerTravelled";
-export type { PlayerTravelledMessage } from "./playerTravelled";
+export const generatedInboundMessageSchemas = [
+  BlockBrokenMessageSchema,
+  BlockPlacedMessageSchema,
+  ChunkChangedMessageSchema,
+  ChunkLoadedMessageSchema,
+  EndOfDayMessageSchema,
+  ItemInteractedMessageSchema,
+  ItemUsedMessageSchema,
+  PlayerJoinMessageSchema,
+  PlayerTeleportedMessageSchema,
+  PlayerTransformMessageSchema,
+  PlayerTravelledMessageSchema,
+];
+export const GeneratedInboundMessageSchema = unionFrom(
+  generatedInboundMessageSchemas as z.ZodTypeAny[],
+) as z.ZodType<GeneratedInboundMessage>;
 
-export const inboundMessageSchemas = [PlayerTravelledMessageSchema];
+export type GeneratedInboundMessage =
+  | BlockBrokenMessage
+  | BlockPlacedMessage
+  | ChunkChangedMessage
+  | ChunkLoadedMessage
+  | EndOfDayMessage
+  | ItemInteractedMessage
+  | ItemUsedMessage
+  | PlayerJoinMessage
+  | PlayerTeleportedMessage
+  | PlayerTransformMessage
+  | PlayerTravelledMessage;
+
 export const InboundMessageSchema = unionFrom(
-	inboundMessageSchemas
+  generatedInboundMessageSchemas as z.ZodTypeAny[],
 ) as z.ZodType<InboundMessage>;
-export type InboundMessage = PlayerTravelledMessage;
+export type InboundMessage = GeneratedInboundMessage;

@@ -1,6 +1,5 @@
 import { z } from "zod";
-import { PROTOCOL_VERSION } from "@/types/common";
-import { OutboundHeaderSchema } from "@/types/common";
+import { OutboundHeaderSchema, PROTOCOL_VERSION } from "../../../types/common";
 
 export const CommandRequestBodySchema = z.object({
   version: z.literal(PROTOCOL_VERSION),

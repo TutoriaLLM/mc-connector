@@ -13,7 +13,8 @@
     "build": {
       "dependencies": [
         "./packages/core:build",
-        "./packages/protocol:build"
+        "./packages/protocol:build",
+        "./packages/schema-gen:build"
       ]
     }
   },

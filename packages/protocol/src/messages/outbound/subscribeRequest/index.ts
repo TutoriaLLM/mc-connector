@@ -1,8 +1,8 @@
 import type { z } from "zod";
 
-import { PROTOCOL_VERSION } from "@/types/common";
+import { PROTOCOL_VERSION } from "../../../types/common";
 import type { SubscribeRequestMessageSchema } from "./schemas";
-import type { EventName } from "@/messages/eventNames";
+import type { EventName } from "../../eventNames";
 
 export {
   SubscribeRequestBodySchema,

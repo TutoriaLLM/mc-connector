@@ -1,7 +1,6 @@
 import { z } from "zod";
-import { PROTOCOL_VERSION } from "@/types/common";
-import { OutboundHeaderSchema } from "@/types/common";
-import { eventNameSchema } from "@/messages/eventNames";
+import { OutboundHeaderSchema, PROTOCOL_VERSION } from "../../../types/common";
+import { eventNameSchema } from "../../eventNames";
 
 export const SubscribeRequestBodySchema = z.object({
   eventName: eventNameSchema,

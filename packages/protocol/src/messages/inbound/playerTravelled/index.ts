@@ -1,12 +1,13 @@
 import { z } from "zod";
 
-import { BaseHeaderSchema, Vector3Schema } from "@/types/common";
+import { BaseHeaderSchema, PlayerSchema } from "../../../types/common";
 
 export const PlayerTravelledBodySchema = z.object({
-  player: z.object({
-    position: Vector3Schema,
-  }),
   isUnderwater: z.boolean(),
+  metersTravelled: z.number(),
+  newBiome: z.number(),
+  player: PlayerSchema,
+  travelMethod: z.number(),
 });
 
 export const PlayerTravelledHeaderSchema = BaseHeaderSchema.extend({

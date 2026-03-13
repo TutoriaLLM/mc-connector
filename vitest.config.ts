@@ -11,8 +11,11 @@ export default defineConfig({
     tsconfigPaths({
       projects: [
         "./tsconfig.json",
-        "./packages/*/tsconfig.json",
-        "./apps/*/tsconfig.json",
+        "./packages/core/tsconfig.json",
+        "./packages/protocol/tsconfig.json",
+        "./packages/schema-gen/tsconfig.json",
+        "./apps/api/tsconfig.json",
+        "./apps/microbit-serial/tsconfig.json",
       ],
     }),
   ],

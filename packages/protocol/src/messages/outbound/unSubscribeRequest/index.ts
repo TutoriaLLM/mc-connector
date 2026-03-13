@@ -1,8 +1,8 @@
 import type { z } from "zod";
 
-import { PROTOCOL_VERSION } from "@/types/common";
+import { PROTOCOL_VERSION } from "../../../types/common";
 import type { UnsubscribeRequestMessageSchema } from "./schemas";
-import { eventNameSchema } from "@/messages/eventNames";
+import { eventNameSchema } from "../../eventNames";
 
 export {
   UnsubscribeRequestBodySchema,
