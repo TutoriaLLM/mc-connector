@@ -2,3 +2,4 @@
 /dist
 .wireit/
 .pnpm-store/
+.DS_Store
