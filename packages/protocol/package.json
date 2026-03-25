@@ -3,6 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./schemaGen": {
+      "types": "./dist/schemaGen/index.d.ts",
+      "import": "./dist/schemaGen/index.js",
+      "default": "./dist/schemaGen/index.js"
+    }
+  },
   "type": "module",
   "scripts": {
     "test": "vitest run --config ../../vitest.config.ts",

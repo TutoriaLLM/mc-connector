@@ -3,7 +3,7 @@ import { encodeOutboundMessage } from "core";
 import {
 	createInboundSchemaCollector,
 	createSubscribeAllRequests,
-} from "protocol";
+} from "protocol/schemaGen";
 import { WebSocketServer, type WebSocket } from "ws";
 
 type CliOptions = {

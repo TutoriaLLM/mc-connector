@@ -37,6 +37,18 @@ import {
   type PlayerTravelledMessage,
 } from "./playerTravelled";
 
+export * from "./blockBroken";
+export * from "./blockPlaced";
+export * from "./chunkChanged";
+export * from "./chunkLoaded";
+export * from "./endOfDay";
+export * from "./itemInteracted";
+export * from "./itemUsed";
+export * from "./playerJoin";
+export * from "./playerTeleported";
+export * from "./playerTransform";
+export * from "./playerTravelled";
+
 export const generatedInboundMessageSchemas = [
   BlockBrokenMessageSchema,
   BlockPlacedMessageSchema,
